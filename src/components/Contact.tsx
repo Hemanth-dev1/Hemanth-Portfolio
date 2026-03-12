@@ -10,54 +10,49 @@ const Contact = () => {
           <div className="contact-box">
             <h4>Email</h4>
             <p>
-              <a href="mailto:rajeshchittyal21@gmail.com" data-cursor="disable">
-                rajeshchittyal21@gmail.com
+              <a href="mailto:hemanthsriparthi@gmail.com" data-cursor="disable">
+                hemanthsriparthi@gmail.com
               </a>
             </p>
             <h4>Education</h4>
-            <p>BSc in Computer Science</p>
+            <p>
+              B.Tech — Seshadri Rao Gudlavalleru Engineering College
+              <br />
+              <span style={{ color: "var(--textSubtle)", fontSize: "0.85em" }}>2019 – 2022 · Gudlavalleru, India</span>
+            </p>
           </div>
           <div className="contact-box">
-            <h4>Social</h4>
+            <h4>Connect</h4>
             <a
-              href="https://github.com/raxx21"
+              href="https://linkedin.com/in/hemanth-sriparthi/"
               target="_blank"
               data-cursor="disable"
               className="contact-social"
             >
-              Github <MdArrowOutward />
+              LinkedIn <MdArrowOutward />
             </a>
             <a
-              href="https://www.linkedin.com/in/rajesh-chityal-2a70141b3"
-              target="_blank"
+              href="tel:+917095281716"
               data-cursor="disable"
               className="contact-social"
             >
-              Linkedin <MdArrowOutward />
+              +91 7095281716 <MdArrowOutward />
             </a>
             <a
-              href="https://x.com/raxx21_official"
+              href="https://maps.google.com/?q=Hyderabad,India"
               target="_blank"
               data-cursor="disable"
               className="contact-social"
             >
-              Twitter <MdArrowOutward />
-            </a>
-            <a
-              href="https://www.instagram.com/therajeshchityal"
-              target="_blank"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              Instagram <MdArrowOutward />
+              Hyderabad, India <MdArrowOutward />
             </a>
           </div>
           <div className="contact-box">
             <h2>
-              Designed and Developed <br /> by <span>Rajesh Chityal</span>
+              Designed and Developed <br /> by <span>Hemanth Sriparthi</span>
             </h2>
             <h5>
-              <MdCopyright /> 2025
+              <MdCopyright /> 2026
             </h5>
           </div>
         </div>

@@ -11,18 +11,23 @@ import {
   RapierRigidBody,
 } from "@react-three/rapier";
 
-const textureLoader = new THREE.TextureLoader();
-const imageUrls = [
-  "/images/react2.webp",
-  "/images/next2.webp",
-  "/images/node2.webp",
-  "/images/express.webp",
-  "/images/mongo.webp",
-  "/images/mysql.webp",
-  "/images/typescript.webp",
-  "/images/javascript.webp",
+type TechMaterial = {
+  name: string;
+  color: string;
+};
+
+const techMaterialsConfig: TechMaterial[] = [
+  { name: "React", color: "#61dafb" },
+  { name: "TypeScript", color: "#3178c6" },
+  { name: "JavaScript", color: "#f7df1e" },
+  { name: "Angular", color: "#dd0031" },
+  { name: "Spring Boot", color: "#6db33f" },
+  { name: "ROS", color: "#22314e" },
+  { name: "Java", color: "#e76f00" },
+  { name: "Python", color: "#3776ab" },
+  { name: "C++", color: "#00599c" },
+  { name: "MySQL", color: "#00758f" },
 ];
-const textures = imageUrls.map((url) => textureLoader.load(url));
 
 const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
 
@@ -152,23 +157,41 @@ const TechStack = () => {
     };
   }, []);
   const materials = useMemo(() => {
-    return textures.map(
-      (texture) =>
+    return techMaterialsConfig.map(
+      (tech) =>
         new THREE.MeshPhysicalMaterial({
-          map: texture,
-          emissive: "#ffffff",
-          emissiveMap: texture,
+          color: tech.color,
+          emissive: tech.color,
           emissiveIntensity: 0.3,
-          metalness: 0.5,
-          roughness: 1,
-          clearcoat: 0.1,
+          metalness: 0.4,
+          roughness: 0.9,
+          clearcoat: 0.15,
         })
     );
   }, []);
 
+  const badgeGroups = [
+    {
+      title: "Frontend",
+      items: ["React", "Angular", "TypeScript", "JavaScript"],
+    },
+    {
+      title: "Backend & APIs",
+      items: ["Spring Boot", "Spring Security", "Java", "REST APIs", "JWT"],
+    },
+    {
+      title: "Robotics & Embedded",
+      items: ["ROS", "C++", "Python", "Qt/QML", "PyQt", "TCP/UDP"],
+    },
+    {
+      title: "Data & Tools",
+      items: ["MySQL", "Maven", "Git", "Linux"],
+    },
+  ];
+
   return (
     <div className="techstack">
-      <h2> My Techstack</h2>
+      <h2>My Tech Stack</h2>
 
       <Canvas
         shadows
@@ -207,6 +230,21 @@ const TechStack = () => {
           <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />
         </EffectComposer>
       </Canvas>
+
+      <div className="techstack-badges">
+        {badgeGroups.map((group) => (
+          <div key={group.title} className="techstack-badge-group">
+            <h3>{group.title}</h3>
+            <div className="techstack-badge-list">
+              {group.items.map((item) => (
+                <span key={item} className="techstack-badge">
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 };

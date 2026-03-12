@@ -1,38 +1,42 @@
 import { useState, useCallback } from "react";
 import "./styles/Work.css";
-import WorkImage from "./WorkImage";
 import { MdArrowBack, MdArrowForward } from "react-icons/md";
 
 const projects = [
   {
-    title: "Solid Starters",
-    category: "Low-Code Platform",
-    tools: "Angular, Next.js, NestJS, MongoDB",
-    image: "/images/Solidx.png",
+    title: "Robotic Control Dashboard",
+    category: "Robotics / Embedded GUI",
+    tools: "C++, Python, Qt/QML, PyQt, TCP/UDP",
+    description:
+      "Designed and implemented an operator dashboard for controlling and monitoring robotic systems, with responsive telemetry panels and robust network communication.",
   },
   {
-    title: "Radix",
-    category: "E-Commerce",
-    tools: "Angular, Next.js, NestJS, CMS",
-    image: "/images/radix.png",
+    title: "REST API Platform",
+    category: "Backend Services",
+    tools: "Java, Spring Boot, JWT, MySQL, Swagger",
+    description:
+      "Built secure RESTful services for authentication, user management, and business workflows, including API documentation and monitoring.",
   },
   {
-    title: "Bond Cancellation",
-    category: "Import-Export Automation",
-    tools: "Angular, Next.js, NestJS, Workflows",
-    image: "/images/bond.png",
+    title: "Enterprise Web Application",
+    category: "Full Stack Web",
+    tools: "Angular, TypeScript, Spring Boot, REST API",
+    description:
+      "Developed a modular enterprise UI backed by Spring Boot microservices, focusing on reusable components and clean domain-driven APIs.",
   },
   {
-    title: "Sapphire",
-    category: "CRM Platform",
-    tools: "AngularJS, NestJS, PostgreSQL",
-    image: "/images/sapphire.png",
+    title: "Telemetry Visualization",
+    category: "Real-time Data UI",
+    tools: "PyQt, Python, Qt Charts, TCP Networking",
+    description:
+      "Implemented real-time telemetry charts and dashboards for embedded devices, with smooth streaming, buffering, and alerting capabilities.",
   },
   {
-    title: "Mpro",
-    category: "Insurance Platform",
-    tools: "React.js, Node.js, Microservices",
-    image: "/images/Maxlife.png",
+    title: "Secure Auth System",
+    category: "API Security",
+    tools: "Spring Security, JWT, MySQL, Maven",
+    description:
+      "Engineered a robust authentication and authorization layer using Spring Security and JWT, hardened against common web security threats.",
   },
 ];
 
@@ -108,14 +112,14 @@ const Work = () => {
                         <p className="carousel-category">
                           {project.category}
                         </p>
+                        <p className="carousel-description">
+                          {project.description}
+                        </p>
                         <div className="carousel-tools">
                           <span className="tools-label">Tools & Features</span>
                           <p>{project.tools}</p>
                         </div>
                       </div>
-                    </div>
-                    <div className="carousel-image-wrapper">
-                      <WorkImage image={project.image} alt={project.title} />
                     </div>
                   </div>
                 </div>

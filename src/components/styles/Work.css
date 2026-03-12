@@ -107,6 +107,14 @@
   font-size: 15px;
 }
 
+.carousel-description {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #d0ced3;
+  font-weight: 300;
+}
+
 .carousel-image-wrapper {
   flex: 1;
   display: flex;

@@ -1,16 +1,15 @@
-# My Portfolio Wesbite - Overview 🚀
+## Hemanth Sriparthi – 3D Portfolio
 
-This repository contains the open source version of my porfolio website.
-Do check it out!
+Interactive single-page portfolio built with **React + TypeScript + Vite**, featuring a custom **Three.js** character scene, a physics‑driven **React Three Fiber** tech stack visual, GSAP scroll animations, and sections for About, Work, Skills and Contact.
 
-## Instructions 🛠️
+### Tech
+- React 18, TypeScript, Vite
+- Three.js, React Three Fiber, Rapier, postprocessing
+- GSAP (ScrollTrigger, SplitText), CSS
 
-I have modified the gsap club plugins with the trial plugins, but with the trial plugin you cannot host it🔴. So for Club plugins, Check out here: https://gsap.com/docs/v3/Installation/
+### Scripts
+- `npm install` – install dependencies  
+- `npm run dev` – start dev server  
+- `npm run build` – production build  
+- `npm run preview` – preview production build
 
-**Techstack** - React, TypeScript, GSAP, ThreeJS, WebGL, HTML, Css, JavaScript
-
-![Portfolio-Preview](public/images/preview.png)
-
-## License
-
-This project is open source and available under the [MIT License](LICENSE).
