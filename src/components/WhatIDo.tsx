@@ -88,11 +88,12 @@ const WhatIDo = () => {
 
             <div className="what-content-in">
               <h3>BACKEND</h3>
-              <h4>Scalable APIs & Services</h4>
+              <h4>Scalable APIs & Secure Systems</h4>
               <p>
                 Building production-grade backend systems with Spring Boot and
-                REST APIs. From authentication to database optimization, I
-                deliver clean, secure, and performant server-side code.
+                REST APIs, with a growing focus on conversational AI platforms.
+                From API security to cloud webhooks and NLU-driven workflows, I
+                ship reliable, maintainable server-side solutions.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
@@ -102,8 +103,11 @@ const WhatIDo = () => {
                 <div className="what-tags">Spring Security</div>
                 <div className="what-tags">JWT</div>
                 <div className="what-tags">MySQL</div>
-                <div className="what-tags">Swagger</div>
+                <div className="what-tags">Swagger / OpenAPI</div>
                 <div className="what-tags">Maven</div>
+                <div className="what-tags">Dialogflow CX</div>
+                <div className="what-tags">Python Webhooks</div>
+                <div className="what-tags">GCP Cloud Functions</div>
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -142,8 +146,8 @@ const WhatIDo = () => {
                 <div className="what-tags">JavaScript</div>
                 <div className="what-tags">HTML5</div>
                 <div className="what-tags">CSS3</div>
-                <div className="what-tags">C++</div>
-                <div className="what-tags">Python</div>
+                <div className="what-tags">Reusable UI</div>
+                <div className="what-tags">Performance</div>
               </div>
               <div className="what-arrow"></div>
             </div>

@@ -6,12 +6,13 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          Software engineer with 2+ years of experience building scalable
-          backend services, REST APIs, and responsive web applications.
-          Hands-on exposure to AI-assisted development tools for coding,
-          debugging, refactoring, and documentation, along with strong GitHub
-          workflows. Focused on performance optimization, clean architecture,
-          and delivering production-ready applications in agile environments.
+          Software engineer with 2+ years of experience delivering scalable REST
+          APIs, secure backend systems, and full-stack web applications. I’m
+          actively specializing in Dialogflow CX enterprise agent development,
+          NLU tuning, conversational design, and Python webhook integrations on
+          Google Cloud Platform. Strong Git/CI-CD discipline with an
+          optimization-first mindset, focused on clean architecture and
+          production-ready delivery.
         </p>
       </div>
     </div>

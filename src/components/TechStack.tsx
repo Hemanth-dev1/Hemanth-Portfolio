@@ -22,11 +22,17 @@ const techMaterialsConfig: TechMaterial[] = [
   { name: "JavaScript", color: "#f7df1e" },
   { name: "Angular", color: "#dd0031" },
   { name: "Spring Boot", color: "#6db33f" },
+  { name: "Spring Security", color: "#8bc34a" },
+  { name: "Dialogflow CX", color: "#4285f4" },
+  { name: "Vertex AI", color: "#8e24aa" },
+  { name: "GCP", color: "#0f9d58" },
   { name: "ROS", color: "#22314e" },
   { name: "Java", color: "#e76f00" },
   { name: "Python", color: "#3776ab" },
   { name: "C++", color: "#00599c" },
   { name: "MySQL", color: "#00758f" },
+  { name: "GitHub Actions", color: "#24292f" },
+  { name: "Swagger", color: "#85ea2d" },
 ];
 
 const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
@@ -177,15 +183,50 @@ const TechStack = () => {
     },
     {
       title: "Backend & APIs",
-      items: ["Spring Boot", "Spring Security", "Java", "REST APIs", "JWT"],
+      items: [
+        "Spring Boot",
+        "Spring Security",
+        "REST APIs",
+        "JWT",
+        "Swagger / OpenAPI",
+        "MySQL",
+        "Maven",
+      ],
+    },
+    {
+      title: "Conversational AI (GCP)",
+      items: [
+        "Dialogflow CX",
+        "NLU Tuning",
+        "Intent & Entity Design",
+        "Session Parameters",
+        "Python Webhooks",
+        "Vertex AI",
+        "Cloud Functions",
+        "Cloud Storage",
+        "IAM",
+      ],
     },
     {
       title: "Robotics & Embedded",
       items: ["ROS", "C++", "Python", "Qt/QML", "PyQt", "TCP/UDP"],
     },
     {
-      title: "Data & Tools",
-      items: ["MySQL", "Maven", "Git", "Linux"],
+      title: "DevOps & Tools",
+      items: [
+        "Git",
+        "GitHub",
+        "CI/CD",
+        "GitHub Actions",
+        "Postman",
+        "VS Code",
+        "IntelliJ IDEA",
+        "dfcx-scrapi",
+      ],
+    },
+    {
+      title: "Exploring (Cloud)",
+      items: ["AWS", "Azure", "Docker", "Kubernetes"],
     },
   ];
 
