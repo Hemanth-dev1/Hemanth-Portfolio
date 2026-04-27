@@ -1,10 +1,45 @@
-import { SplitText } from "gsap-trial/SplitText";
 import gsap from "gsap";
-import { smoother } from "../Navbar";
+type SplitTextLike = {
+  chars: HTMLElement[];
+};
+
+function splitToChars(selector: string | string[]): SplitTextLike {
+  const elements =
+    typeof selector === "string"
+      ? (document.querySelectorAll(selector) as NodeListOf<HTMLElement>)
+      : selector.flatMap((entry) =>
+          Array.from(
+            document.querySelectorAll(entry) as NodeListOf<HTMLElement>
+          )
+        );
+
+  const chars: HTMLElement[] = [];
+  elements.forEach((element) => {
+    const text = element.textContent ?? "";
+    const words = text.trim().split(/\s+/).filter(Boolean);
+    const frag = document.createDocumentFragment();
+    words.forEach((word, wIndex) => {
+      const wordSpan = document.createElement("span");
+      wordSpan.style.display = "inline-block";
+      word.split("").forEach((char) => {
+        const charSpan = document.createElement("span");
+        charSpan.style.display = "inline-block";
+        charSpan.textContent = char;
+        chars.push(charSpan);
+        wordSpan.appendChild(charSpan);
+      });
+      frag.appendChild(wordSpan);
+      if (wIndex < words.length - 1) frag.appendChild(document.createTextNode(" "));
+    });
+    element.innerHTML = "";
+    element.appendChild(frag);
+  });
+
+  return { chars };
+}
 
 export function initialFX() {
   document.body.style.overflowY = "auto";
-  smoother.paused(false);
   document.getElementsByTagName("main")[0].classList.add("main-active");
   gsap.to("body", {
     backgroundColor: "#0a0e17",
@@ -12,13 +47,11 @@ export function initialFX() {
     delay: 1,
   });
 
-  var landingText = new SplitText(
-    [".landing-info h3", ".landing-intro h2", ".landing-intro h1"],
-    {
-      type: "chars,lines",
-      linesClass: "split-line",
-    }
-  );
+  const landingText = splitToChars([
+    ".landing-info h3",
+    ".landing-intro h2",
+    ".landing-intro h1",
+  ]);
   gsap.fromTo(
     landingText.chars,
     { opacity: 0, y: 80, filter: "blur(5px)" },
@@ -33,9 +66,7 @@ export function initialFX() {
     }
   );
 
-  let TextProps = { type: "chars,lines", linesClass: "split-h2" };
-
-  var landingText2 = new SplitText(".landing-h2-info", TextProps);
+  const landingText2 = splitToChars(".landing-h2-info");
   gsap.fromTo(
     landingText2.chars,
     { opacity: 0, y: 80, filter: "blur(5px)" },
@@ -72,15 +103,15 @@ export function initialFX() {
     }
   );
 
-  var landingText3 = new SplitText(".landing-h2-info-1", TextProps);
-  var landingText4 = new SplitText(".landing-h2-1", TextProps);
-  var landingText5 = new SplitText(".landing-h2-2", TextProps);
+  const landingText3 = splitToChars(".landing-h2-info-1");
+  const landingText4 = splitToChars(".landing-h2-1");
+  const landingText5 = splitToChars(".landing-h2-2");
 
   LoopText(landingText2, landingText3);
   LoopText(landingText4, landingText5);
 }
 
-function LoopText(Text1: SplitText, Text2: SplitText) {
+function LoopText(Text1: SplitTextLike, Text2: SplitTextLike) {
   var tl = gsap.timeline({ repeat: -1, repeatDelay: 1 });
   const delay = 4;
   const delay2 = delay * 2 + 1;

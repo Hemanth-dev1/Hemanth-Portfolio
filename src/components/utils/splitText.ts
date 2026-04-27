@@ -1,14 +1,77 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ScrollSmoother } from "gsap-trial/ScrollSmoother";
-import { SplitText } from "gsap-trial/SplitText";
+type SplitResult = {
+  words: HTMLElement[];
+  chars: HTMLElement[];
+  revert: () => void;
+};
 
 interface ParaElement extends HTMLElement {
   anim?: gsap.core.Animation;
-  split?: SplitText;
+  split?: SplitResult;
 }
 
-gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
+gsap.registerPlugin(ScrollTrigger);
+
+function splitElementText(
+  element: HTMLElement,
+  mode: "words" | "chars"
+): SplitResult {
+  const originalHTML = element.innerHTML;
+  const sourceText = element.textContent ?? "";
+  const tokens = sourceText.trim().split(/\s+/).filter(Boolean);
+
+  if (!tokens.length) {
+    return {
+      words: [],
+      chars: [],
+      revert: () => {
+        element.innerHTML = originalHTML;
+      },
+    };
+  }
+
+  const words: HTMLElement[] = [];
+  const chars: HTMLElement[] = [];
+
+  const linesContainer = document.createElement("span");
+  linesContainer.className = "split-line";
+
+  tokens.forEach((word, index) => {
+    const wordSpan = document.createElement("span");
+    wordSpan.style.display = "inline-block";
+    wordSpan.style.whiteSpace = "pre";
+
+    if (mode === "chars") {
+      word.split("").forEach((char) => {
+        const charSpan = document.createElement("span");
+        charSpan.textContent = char;
+        charSpan.style.display = "inline-block";
+        chars.push(charSpan);
+        wordSpan.appendChild(charSpan);
+      });
+    } else {
+      wordSpan.textContent = word;
+    }
+
+    words.push(wordSpan);
+    linesContainer.appendChild(wordSpan);
+    if (index < tokens.length - 1) {
+      linesContainer.appendChild(document.createTextNode(" "));
+    }
+  });
+
+  element.innerHTML = "";
+  element.appendChild(linesContainer);
+
+  return {
+    words,
+    chars,
+    revert: () => {
+      element.innerHTML = originalHTML;
+    },
+  };
+}
 
 export default function setSplitText() {
   ScrollTrigger.config({ ignoreMobileResize: true });
@@ -26,10 +89,7 @@ export default function setSplitText() {
       para.split?.revert();
     }
 
-    para.split = new SplitText(para, {
-      type: "lines,words",
-      linesClass: "split-line",
-    });
+    para.split = splitElementText(para, "words");
 
     para.anim = gsap.fromTo(
       para.split!.words,
@@ -53,10 +113,7 @@ export default function setSplitText() {
       title.anim.progress(1).kill();
       title.split?.revert();
     }
-    title.split = new SplitText(title, {
-      type: "chars,lines",
-      linesClass: "split-line",
-    });
+    title.split = splitElementText(title, "chars");
     title.anim = gsap.fromTo(
       title.split!.chars,
       { autoAlpha: 0, y: 80, rotate: 10 },
@@ -76,5 +133,5 @@ export default function setSplitText() {
     );
   });
 
-  ScrollTrigger.addEventListener("refresh", () => setSplitText());
+  ScrollTrigger.refresh();
 }
