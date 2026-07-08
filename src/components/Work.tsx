@@ -4,39 +4,25 @@ import { MdArrowBack, MdArrowForward } from "react-icons/md";
 
 const projects = [
   {
-    title: "Robotic Control Dashboard",
-    category: "Robotics / Embedded GUI",
-    tools: "C++, Python, Qt/QML, PyQt, TCP/UDP",
+    title: "Resona — Multi-Agent AI Research Assistant",
+    category: "Agentic AI / Multi-Agent Systems",
+    tools: "FastAPI, LangGraph, LangChain LCEL, ChromaDB, Groq + Gemini, SSE",
     description:
-      "Designed and implemented an operator dashboard for controlling and monitoring robotic systems, with responsive telemetry panels and robust network communication.",
+      "Self-architected research assistant with a consolidated LangGraph pipeline, ChromaDB RAG memory, and multi-provider LLM fallback. Uses Critic nodes and hedge-phrase gates to keep citation-grounded reports honest, with graceful partial-report fallback when evidence is thin.",
   },
   {
-    title: "REST API Platform",
-    category: "Backend Services",
-    tools: "Java, Spring Boot, JWT, MySQL, Swagger",
+    title: "CES Healthcare Platform",
+    category: "Conversational AI / Healthcare",
+    tools: "Dialogflow CX, Agent Studio, Cloud Run, Gemini 2.5 Flash",
     description:
-      "Built secure RESTful services for authentication, user management, and business workflows, including API documentation and monitoring.",
+      "HIPAA-compliant patient-facing contact center on Google Cloud CCAI, with five sub-agents (appointments, prescriptions, lab results, insurance, triage) backed by a 7-microservice Cloud Run architecture and a web portal with an embedded chat widget.",
   },
   {
-    title: "Enterprise Web Application",
-    category: "Full Stack Web",
-    tools: "Angular, TypeScript, Spring Boot, REST API",
+    title: "Aria — Telecom AI Support Platform",
+    category: "Conversational AI / Telecom",
+    tools: "Dialogflow CX, FastAPI, Vertex AI Search, Firestore, Cloud Run",
     description:
-      "Developed a modular enterprise UI backed by Spring Boot microservices, focusing on reusable components and clean domain-driven APIs.",
-  },
-  {
-    title: "Telemetry Visualization",
-    category: "Real-time Data UI",
-    tools: "PyQt, Python, Qt Charts, TCP Networking",
-    description:
-      "Implemented real-time telemetry charts and dashboards for embedded devices, with smooth streaming, buffering, and alerting capabilities.",
-  },
-  {
-    title: "Secure Auth System",
-    category: "API Security",
-    tools: "Spring Security, JWT, MySQL, Maven",
-    description:
-      "Engineered a robust authentication and authorization layer using Spring Security and JWT, hardened against common web security threats.",
+      "Multilingual (English/Hindi/Telugu) support platform combining RAG-based answers, sentiment analysis, and automated ticket generation, deployed via GitHub Actions CI/CD with Workload Identity Federation.",
   },
 ];
 

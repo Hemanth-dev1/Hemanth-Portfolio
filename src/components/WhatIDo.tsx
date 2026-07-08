@@ -152,6 +152,48 @@ const WhatIDo = () => {
               <div className="what-arrow"></div>
             </div>
           </div>
+          <div
+            className="what-content what-noTouch"
+            ref={(el) => setRef(el, 2)}
+          >
+            <div className="what-border1">
+              <svg height="100%">
+                <line
+                  x1="0"
+                  y1="100%"
+                  x2="100%"
+                  y2="100%"
+                  stroke="white"
+                  strokeWidth="2"
+                  strokeDasharray="6,6"
+                />
+              </svg>
+            </div>
+            <div className="what-corner"></div>
+            <div className="what-content-in">
+              <h3>AGENTIC AI</h3>
+              <h4>Conversational & Multi-Agent Systems</h4>
+              <p>
+                Architecting production AI systems on Google Cloud — from
+                HIPAA-compliant conversational agents to multi-agent research pipelines with RAG
+                grounding, claim verification, and multi-provider LLM fallback.
+              </p>
+              <h5>Skillset & tools</h5>
+              <div className="what-content-flex">
+                <div className="what-tags">Dialogflow CX</div>
+                <div className="what-tags">Vertex AI</div>
+                <div className="what-tags">Gemini</div>
+                <div className="what-tags">LangGraph</div>
+                <div className="what-tags">LangChain</div>
+                <div className="what-tags">ChromaDB / RAG</div>
+                <div className="what-tags">FastAPI</div>
+                <div className="what-tags">Cloud Run</div>
+                <div className="what-tags">Firestore</div>
+                <div className="what-tags">BigQuery</div>
+              </div>
+              <div className="what-arrow"></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -16,10 +16,28 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
+                <h4>Conversational & Agentic AI Engineer</h4>
+                <h5>Independent Projects — Resona, CES Healthcare, Aria</h5>
+              </div>
+              <h3>NOW</h3>
+            </div>
+            <p>
+              Architecting production-grade AI systems on Google Cloud: Resona,
+              a multi-agent research assistant with LangGraph pipelines, ChromaDB RAG memory,
+              citation grounding, and multi-provider LLM fallback (Groq + Gemini); a
+              HIPAA-compliant healthcare contact center on Dialogflow CX / Agent Studio with
+              five sub-agents across a 7-microservice Cloud Run backend; and a multilingual
+              telecom support platform combining Vertex AI Search, Firestore, and
+              sentiment-aware routing.
+            </p>
+          </div>
+          <div className="career-info-box">
+            <div className="career-info-in">
+              <div className="career-role">
                 <h4>Robotics Software Engineer</h4>
                 <h5>Vir Innovations Pvt Ltd</h5>
               </div>
-              <h3>NOW</h3>
+              <h3>Mar 2026</h3>
             </div>
             <p>
               Developed and maintained software modules using C++ and Python for
